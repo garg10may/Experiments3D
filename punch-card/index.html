@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Punch Card 3D — How Machines Read Paper with Holes</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <!-- Top Control Bar -->
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn" title="Back to Experiments3D Home">← Home</a>
+          <div class="brand-badge">80-COL</div>
+          <div>
+            <h1>Hollerith Punch Card 3D</h1>
+            <p class="subtitle">Click any 3D part • Drag to orbit • Scroll to zoom</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="segmented" role="group" aria-label="Reading Mechanism">
+            <button id="btn-mode-brush" class="seg-btn active" title="Spring wire brushes contact brass roller through holes">
+              ⚡ Brush Reader
+            </button>
+            <button id="btn-mode-optical" class="seg-btn" title="Light beams pass through holes onto photodiodes">
+              💡 Optical Reader
+            </button>
+          </div>
+
+          <label class="slider-pill" title="Separate machine layers vertically">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+
+          <button id="btn-xray" class="pill-btn" title="Make read head housing translucent">
+            X-Ray
+          </button>
+
+          <button id="btn-reset-cam" class="pill-btn" title="Reset 3D camera">
+            Reset View
+          </button>
+
+          <button id="btn-start-tour" class="accent-btn">
+            ▶ Guided Tour
+          </button>
+        </div>
+      </header>
+
+      <!-- Left Panel: Component Encyclopedia & Inspector -->
+      <aside class="inspector glass" id="inspector-panel">
+      <div class="panel-header">
+        <span class="section-label">MACHINE COMPONENTS</span>
+        <button id="btn-toggle-inspector" class="icon-btn" title="Collapse/Expand">−</button>
+      </div>
+
+      <div class="component-pills" id="component-pills"></div>
+
+      <div class="inspector-body" id="inspector-body">
+        <div class="comp-meta">
+          <span class="comp-badge" id="comp-badge">MEDIUM</span>
+          <h2 id="comp-title">80-Column IBM Punch Card</h2>
+          <p class="comp-subtitle" id="comp-subtitle"></p>
+        </div>
+
+        <div class="info-block">
+          <h3>What It Does</h3>
+          <p id="comp-summary"></p>
+        </div>
+
+        <div class="info-block physics-block">
+          <h3>How It Reads Data</h3>
+          <p id="comp-physics"></p>
+        </div>
+
+        <ul class="detail-list" id="comp-details"></ul>
+      </div>
+    </aside>
+
+    <!-- Guided Tour Overlay Card (Hidden until tour starts) -->
+    <section class="tour-card glass hidden" id="tour-card">
+      <div class="tour-header">
+        <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 6</span>
+        <button id="btn-tour-close" class="icon-btn" title="Close Tour">✕</button>
+      </div>
+      <h2 id="tour-title"></h2>
+      <p id="tour-caption"></p>
+      <div class="tour-actions">
+        <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+        <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+      </div>
+    </section>
+
+    <!-- Bottom Telemetry & Card Puncher Dock -->
+    <footer class="bottom-dock glass">
+      <div class="dock-section transport-section">
+        <div class="section-row">
+          <span class="section-label">CARD TRANSPORT</span>
+          <span class="mono-readout" id="col-readout">COL 01 / 80</span>
+        </div>
+
+        <div class="transport-buttons">
+          <button id="btn-play" class="accent-btn">▶ Play</button>
+          <button id="btn-step-back" class="pill-btn" title="Previous Column">◀ Col</button>
+          <button id="btn-step-fwd" class="pill-btn" title="Next Column">Col ▶</button>
+          <button id="btn-rewind" class="pill-btn" title="Return to Column 1">↺</button>
+        </div>
+
+        <div class="scrub-row">
+          <input id="col-scrub" type="range" min="0" max="79" step="1" value="0" title="Scrub Column 1..80" />
+          <label class="speed-control">
+            <span>Speed</span>
+            <input id="speed-slider" type="range" min="0.5" max="10" step="0.5" value="2.5" />
+          </label>
+        </div>
+      </div>
+
+      <div class="dock-section matrix-section">
+        <div class="section-row">
+          <span class="section-label">12-ROW LIVE SENSORS <small>(click row to toggle hole)</small></span>
+          <span class="decode-rule" id="decode-rule">Zone 12 + Digit 8 → 'H'</span>
+        </div>
+        <div class="row-leds" id="row-leds"></div>
+      </div>
+
+      <div class="dock-section output-section">
+        <div class="section-row">
+          <span class="section-label">DECODED OUTPUT STREAM</span>
+          <span class="char-box" id="current-char-box">H</span>
+        </div>
+        <div class="tape-output" id="tape-output"></div>
+        <div class="punch-input-row">
+          <input
+            id="custom-text-input"
+            type="text"
+            maxlength="80"
+            value="HELLO WORLD! IBM 029 PUNCH CARD"
+            placeholder="Type text to punch onto card..."
+          />
+          <button id="btn-punch-text" class="pill-btn">Punch</button>
+          <select id="preset-select" title="Load sample card">
+            <option value="">Presets…</option>
+            <option value="hello">HELLO WORLD</option>
+            <option value="fortran">FORTRAN IV</option>
+            <option value="alphabet">A-Z + 0-9</option>
+          </select>
+        </div>
+      </div>
+    </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

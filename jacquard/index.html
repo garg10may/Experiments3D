@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jacquard Loom 3D — Mechanical Punched Card Weaving</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <!-- Top Control Bar -->
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn" title="Back to Experiments3D Home">← Home</a>
+          <div class="brand-badge">1804</div>
+          <div>
+            <h1>Jacquard Loom 3D</h1>
+            <p class="subtitle">Click any 3D part • Drag to orbit • Scroll to zoom</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="select-pill">
+            <span>Pattern</span>
+            <select id="preset-select" title="Choose a woven textile motif">
+              <option value="diamond">Diamond Brocade</option>
+              <option value="heart">Heart Motif</option>
+              <option value="rosette">Jacquard Rose</option>
+              <option value="twill">2×2 Twill</option>
+              <option value="checker">2×2 Checkerboard</option>
+            </select>
+          </label>
+
+          <label class="slider-pill" title="Separate loom head, prism, and warp bed">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+
+          <button id="btn-xray" class="pill-btn" title="Make needle box translucent to see rear springs">
+            X-Ray Head
+          </button>
+
+          <button id="btn-reset-cam" class="pill-btn" title="Reset 3D camera">
+            Reset View
+          </button>
+
+          <button id="btn-start-tour" class="accent-btn">
+            ▶ Guided Tour
+          </button>
+        </div>
+      </header>
+
+      <!-- Left Panel: Component Encyclopedia & Inspector -->
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">LOOM COMPONENTS</span>
+          <button id="btn-toggle-inspector" class="icon-btn" title="Collapse/Expand">−</button>
+        </div>
+
+        <div class="component-pills" id="component-pills"></div>
+
+        <div class="inspector-body" id="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">PROGRAM TAPE</span>
+            <h2 id="comp-title">Laced Punched Card Chain</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+
+          <div class="info-block physics-block">
+            <h3>Mechanical Logic</h3>
+            <p id="comp-physics"></p>
+          </div>
+
+          <ul class="detail-list" id="comp-details"></ul>
+        </div>
+      </aside>
+
+      <!-- Right Guided Tour Card -->
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 6</span>
+          <button id="btn-tour-close" class="icon-btn" title="Close Tour">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <!-- Bottom Telemetry, Phase Stepper & Pattern Designer Dock -->
+      <footer class="bottom-dock glass">
+        <div class="dock-section transport-section">
+          <div class="section-row">
+            <span class="section-label">WEAVING CYCLE</span>
+            <span class="mono-readout" id="pick-readout">CARD 01 / 16</span>
+          </div>
+
+          <div class="transport-buttons">
+            <button id="btn-play" class="accent-btn">❚❚ Pause</button>
+            <button id="btn-next-phase" class="pill-btn" title="Step to next mechanical phase">Phase ▶</button>
+            <button id="btn-next-pick" class="pill-btn" title="Advance to next punched card">Card ⏭</button>
+            <button id="btn-reset-weave" class="pill-btn" title="Reset cloth & start from Card 1">↺</button>
+          </div>
+
+          <div class="phase-pills" id="phase-pills"></div>
+          <p class="phase-desc" id="phase-desc"></p>
+
+          <label class="speed-control">
+            <span>Weave Speed</span>
+            <input id="speed-slider" type="range" min="0.15" max="1.2" step="0.05" value="0.35" />
+          </label>
+        </div>
+
+        <div class="dock-section card-live-section">
+          <div class="section-row">
+            <span class="section-label">ACTIVE CARD HOLES &amp; HOOKS <small>(click to punch/plug)</small></span>
+            <span class="legend-inline">
+              <span class="leg-dot gold"></span>Hole = Lift (Gold)
+              <span class="leg-dot indigo"></span>Solid = Stay (Indigo)
+            </span>
+          </div>
+          <div class="needle-leds" id="needle-leds"></div>
+        </div>
+
+        <div class="dock-section pattern-section">
+          <div class="section-row">
+            <span class="section-label">16×16 PATTERN / CARD DECK <small>(click to paint)</small></span>
+            <button id="btn-clear-grid" class="tiny-btn" title="Clear all holes">Clear</button>
+          </div>
+          <div class="pattern-grid" id="pattern-grid"></div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

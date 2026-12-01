@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BINAC 3D (1949) — Binary Stored-Program Computer</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <!-- Top Control Bar -->
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn" title="Back to Experiments3D Home">← Home</a>
+          <div class="brand-badge">1949</div>
+          <div>
+            <h1>BINAC 3D — Binary Automatic Computer</h1>
+            <p class="subtitle">Click any 3D unit • Drag to orbit • Scroll to zoom</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="select-pill">
+            <span>Tape Program</span>
+            <select id="program-select" title="Load binary stored program from magnetic tape">
+              <option value="powers2">Powers of 2 (Bit Shift)</option>
+              <option value="sum">Binary Accumulator (+3)</option>
+              <option value="guidance">1949 Missile Guidance</option>
+            </select>
+          </label>
+
+          <label class="slider-pill" title="Separate mercury tank, twin CPUs, console, and tape drive">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+
+          <button id="btn-xray" class="pill-btn" title="Look inside twin CPUs and mercury delay-line tank">
+            X-Ray Tank
+          </button>
+
+          <button id="btn-reset-cam" class="pill-btn" title="Reset 3D camera">
+            Reset View
+          </button>
+
+          <button id="btn-start-tour" class="accent-btn">
+            ▶ Guided Tour
+          </button>
+        </div>
+      </header>
+
+      <!-- Left Panel: Component Encyclopedia & Inspector -->
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">BINAC ARCHITECTURE</span>
+          <button id="btn-toggle-inspector" class="icon-btn" title="Collapse/Expand">−</button>
+        </div>
+
+        <div class="component-pills" id="component-pills"></div>
+
+        <div class="inspector-body" id="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">BINARY ALU</span>
+            <h2 id="comp-title">Twin Binary CPUs</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+
+          <div class="info-block physics-block">
+            <h3>How It Works</h3>
+            <p id="comp-physics"></p>
+          </div>
+
+          <ul class="detail-list" id="comp-details"></ul>
+        </div>
+      </aside>
+
+      <!-- Right Guided Tour Card -->
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 6</span>
+          <button id="btn-tour-close" class="icon-btn" title="Close Tour">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <!-- Bottom Telemetry: Fetch-Decode-Execute, Mercury Memory & Lockstep Comparator -->
+      <footer class="bottom-dock glass">
+        <div class="dock-section transport-section">
+          <div class="section-row">
+            <span class="section-label">VON NEUMANN CYCLE</span>
+            <span class="mono-readout" id="pc-ir-readout">PC:0 · LDA M[6]</span>
+          </div>
+
+          <div class="transport-buttons">
+            <button id="btn-play" class="accent-btn">❚❚ Pause</button>
+            <button id="btn-next-phase" class="pill-btn" title="Advance one cycle phase">Phase ▶</button>
+            <button id="btn-next-instr" class="pill-btn" title="Execute 1 instruction">Instr ⏭</button>
+            <button id="btn-reload-tape" class="pill-btn" title="Reload program from magnetic tape">📼 Tape</button>
+          </div>
+
+          <div class="phase-pills" id="phase-pills"></div>
+          <p class="phase-desc" id="phase-desc"></p>
+        </div>
+
+        <div class="dock-section memory-section">
+          <div class="section-row">
+            <span class="section-label">MERCURY DELAY-LINE MEMORY (8 WORDS)</span>
+            <span class="mono-readout" id="active-word-badge">SOUND LOOP ACTIVE</span>
+          </div>
+          <div class="mem-grid" id="mem-grid"></div>
+        </div>
+
+        <div class="dock-section lockstep-section">
+          <div class="section-row">
+            <span class="section-label">TWIN-CPU LOCKSTEP COMPARATOR</span>
+            <span class="sync-badge ok" id="sync-badge">SYNC OK (A === B)</span>
+          </div>
+
+          <div class="cpu-pair">
+            <div class="cpu-box">
+              <span>CPU A</span>
+              <strong id="cpu-a-bin">00000001</strong>
+              <small id="cpu-a-dec">DEC: 1</small>
+            </div>
+            <div class="cpu-box" id="cpu-b-box">
+              <span>CPU B</span>
+              <strong id="cpu-b-bin">00000001</strong>
+              <small id="cpu-b-dec">DEC: 1</small>
+            </div>
+          </div>
+
+          <div class="fault-row">
+            <button id="btn-inject-fault" class="danger-btn" title="Corrupt a vacuum tube bit in CPU B to test comparator halt">
+              ⚡ Inject Tube Fault in CPU B
+            </button>
+            <button id="btn-clear-fault" class="pill-btn hidden">Clear &amp; Resume</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

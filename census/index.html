@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1890 US Census Machine 3D — Hollerith Electric Tabulator</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <!-- Top Control Bar -->
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn" title="Back to Experiments3D Home">← Home</a>
+          <div class="brand-badge">1890</div>
+          <div>
+            <h1>1890 U.S. Census Hollerith Tabulator</h1>
+            <p class="subtitle">Click any 3D part • Drag to orbit • Scroll to zoom</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="select-pill">
+            <span>Sort Box By</span>
+            <select id="sort-mode-select" title="Choose which hole category controls the Sorting Box lids">
+              <option value="birthplace">Birthplace</option>
+              <option value="age">Age Group</option>
+              <option value="occupation">Occupation</option>
+            </select>
+          </label>
+
+          <label class="slider-pill" title="Separate press head, mercury bed, dials, and sorter">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+
+          <button id="btn-xray" class="pill-btn" title="See brass pins & springs inside press head">
+            X-Ray Press
+          </button>
+
+          <button id="btn-reset-cam" class="pill-btn" title="Reset 3D camera">
+            Reset View
+          </button>
+
+          <button id="btn-start-tour" class="accent-btn">
+            ▶ Guided Tour
+          </button>
+        </div>
+      </header>
+
+      <!-- Left Panel: Component Encyclopedia & Inspector -->
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">TABULATOR COMPONENTS</span>
+          <button id="btn-toggle-inspector" class="icon-btn" title="Collapse/Expand">−</button>
+        </div>
+
+        <div class="component-pills" id="component-pills"></div>
+
+        <div class="inspector-body" id="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">DATA RECORD</span>
+            <h2 id="comp-title">1890 Hollerith Census Card</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+
+          <div class="info-block physics-block">
+            <h3>How It Reads Data</h3>
+            <p id="comp-physics"></p>
+          </div>
+
+          <ul class="detail-list" id="comp-details"></ul>
+        </div>
+      </aside>
+
+      <!-- Right Guided Tour Card -->
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 6</span>
+          <button id="btn-tour-close" class="icon-btn" title="Close Tour">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <!-- Bottom Telemetry, Pin-Press Controls & Citizen Card Puncher -->
+      <footer class="bottom-dock glass">
+        <div class="dock-section transport-section">
+          <div class="section-row">
+            <span class="section-label">TABULATION CYCLE</span>
+            <span class="mono-readout" id="citizen-readout">CARD 1 / 8</span>
+          </div>
+          <div class="citizen-banner" id="citizen-banner">Maria Rossi — Chicago, IL</div>
+
+          <div class="transport-buttons">
+            <button id="btn-play" class="accent-btn">❚❚ Pause</button>
+            <button id="btn-next-phase" class="pill-btn" title="Advance one mechanical step">Phase ▶</button>
+            <button id="btn-next-citizen" class="pill-btn" title="Load next 1890 citizen card">Card ⏭</button>
+            <button id="btn-reset-dials" class="pill-btn" title="Reset all counter dials to 0">↺</button>
+          </div>
+
+          <div class="phase-pills" id="phase-pills"></div>
+          <p class="phase-desc" id="phase-desc"></p>
+        </div>
+
+        <div class="dock-section punch-section">
+          <div class="section-row">
+            <span class="section-label">18-PIN CENSUS CARD <small>(click to punch/plug holes)</small></span>
+            <span class="sort-badge" id="sort-bin-badge">SORT BIN: FOREIGN</span>
+          </div>
+          <div class="field-grid" id="field-grid"></div>
+        </div>
+
+        <div class="dock-section dials-section">
+          <div class="section-row">
+            <span class="section-label">COUNTER DIAL TALLIES</span>
+            <span class="mono-readout" id="total-cards-readout">TOTAL: 0</span>
+          </div>
+          <div class="dial-readouts" id="dial-readouts"></div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
