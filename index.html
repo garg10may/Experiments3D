@@ -55,20 +55,25 @@
               <line x1="756" y1="62" x2="800" y2="62" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)" />
               <line x1="952" y1="62" x2="996" y2="62" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
 
-              <!-- Nested Foundational Switch Links (Row 1 -> Row 2) -->
-              <path d="M 680 96 C 680 135, 484 135, 484 162" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" />
-              <path d="M 876 96 C 876 135, 680 135, 680 162" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
-              <path d="M 876 96 C 876 135, 876 135, 876 162" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
+              <!-- Row 1 -> Row 2 Breakdown Dashed Links -->
+              <path d="M 288 96 C 288 130, 288 130, 288 154" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 4" />
+              <path d="M 680 96 C 680 130, 484 130, 484 154" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" />
+              <path d="M 680 96 C 680 130, 680 130, 680 154" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M 876 96 C 876 130, 876 130, 876 154" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M 876 96 C 876 130, 1044 130, 1044 154" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4 4" />
 
-              <!-- Switch progression arrows (Row 2) -->
-              <line x1="560" y1="198" x2="604" y2="198" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
-              <line x1="756" y1="198" x2="800" y2="198" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
+              <!-- Row 2 progression arrows -->
+              <line x1="364" y1="190" x2="408" y2="190" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrow-cyan)" />
+              <line x1="560" y1="190" x2="604" y2="190" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrow-cyan)" />
+              <line x1="756" y1="190" x2="800" y2="190" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrow-cyan)" />
 
-              <!-- Deeper Ancestor Link (Row 3 Light Bulb -> Row 2 Vacuum Tube) -->
-              <line x1="680" y1="286" x2="680" y2="240" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+              <!-- Row 3 Deep Physics Ancestors -> Row 2 -->
+              <line x1="288" y1="280" x2="288" y2="232" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-amber)" />
+              <line x1="680" y1="280" x2="680" y2="232" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+              <path d="M 756 314 C 815 314, 830 230, 876 232" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 4" />
             </svg>
 
-            <!-- Row 1: Main Machine Nodes -->
+            <!-- Row 1: Complete Machines -->
             <button class="map-node active" data-node="jacquard" style="left: 16px; top: 26px;">
               <span class="node-year">1804</span>
               <strong>Jacquard Loom</strong>
@@ -105,30 +110,54 @@
               <small>Core • IC • CPU</small>
             </button>
 
-            <!-- Row 2: Nested Switching Physics Nodes -->
-            <button class="map-node switch-node" data-node="relay" style="left: 410px; top: 164px;">
+            <!-- Row 2: Subsystems & Switching Physics -->
+            <button class="map-node switch-node" data-node="relay" style="left: 214px; top: 156px;">
               <span class="node-year">1835 SWITCH</span>
               <strong>Relay 3D</strong>
               <small>~50 Hz Coil</small>
             </button>
 
-            <button class="map-node switch-node" data-node="vacuumTube" style="left: 606px; top: 164px;">
+            <button class="map-node switch-node" data-node="flipFlop" style="left: 410px; top: 156px;">
+              <span class="node-year">1918 LATCH</span>
+              <strong>Flip-Flop 3D</strong>
+              <small>ENIAC Ring &amp; Bit</small>
+            </button>
+
+            <button class="map-node switch-node" data-node="vacuumTube" style="left: 606px; top: 156px;">
               <span class="node-year">1906 SWITCH</span>
               <strong>Vacuum Tube 3D</strong>
               <small>4 MHz Valve</small>
             </button>
 
-            <button class="map-node switch-node cyan" data-node="transistor" style="left: 802px; top: 164px;">
+            <button class="map-node switch-node cyan" data-node="mercuryDelay" style="left: 802px; top: 156px;">
+              <span class="node-year">1943/49 RAM</span>
+              <strong>Mercury Delay 3D</strong>
+              <small>Radar Sound RAM</small>
+            </button>
+
+            <button class="map-node switch-node cyan" data-node="transistor" style="left: 980px; top: 156px; width: 130px;">
               <span class="node-year">1947+ SWITCH</span>
               <strong>Transistor 3D</strong>
               <small>Solid Silicon</small>
             </button>
 
-            <!-- Row 3: Deeper Ancestor Node (Light Bulb -> Vacuum Tube) -->
-            <button class="map-node" data-node="lightBulb" style="left: 590px; top: 288px; width: 180px;">
-              <span class="node-year">1879–1904 ANCESTOR</span>
-              <strong>Light Bulb &amp; Edison Effect</strong>
-              <small>Birthed the Vacuum Tube</small>
+            <!-- Row 3: Deep Physics Ancestors -->
+            <button class="map-node" data-node="electromagnet" style="left: 214px; top: 282px;">
+              <span class="node-year">1825 PHYSICS</span>
+              <strong>Electromagnet 3D</strong>
+              <small>Coil &amp; Solenoid</small>
+            </button>
+
+            <button class="map-node" data-node="lightBulb" style="left: 606px; top: 282px;">
+              <span class="node-year">1879 ANCESTOR</span>
+              <strong>Light Bulb 3D</strong>
+              <small>Edison Effect</small>
+            </button>
+
+            <button class="map-node switch-node" data-node="crt" style="left: 802px; top: 282px;">
+              <span class="node-year">1897 DISPLAY</span>
+              <strong>CRT Scope 3D</strong>
+              <small>Beam Waveform</small>
             </button>
           </div>
         </div>
@@ -223,14 +252,70 @@
         </div>
       </section>
 
-      <!-- Section 2: Foundational Switching Components & Origins -->
+      <!-- Section 2: Foundational Subsystems & Origins -->
       <section class="group-section">
         <div class="group-head">
-          <h2>2. Recursive Breakdown: Switches &amp; Their Origins (4 Exhibits)</h2>
-          <p>Complex sub-components inside ENIAC &amp; BINAC break down further—from the Light Bulb that sparked Vacuum Tubes to solid silicon.</p>
+          <h2>2. Recursive Breakdown: Memory, Logic, Switches &amp; Origins (7 Exhibits)</h2>
+          <p>Every non-intuitive sub-component inside ENIAC, BINAC, and Census breaks down into its own interactive 3D lab.</p>
         </div>
 
         <div class="exhibits-grid">
+          <article class="exhibit-card featured-cyan">
+            <div class="card-top">
+              <span class="era-badge cyan-badge">1943–1949 • BINAC RAM</span>
+              <span class="phys-tag">Radar Acoustic Waves</span>
+            </div>
+            <h3>Mercury Delay-Line Memory 3D</h3>
+            <p class="inventor">J. Presper Eckert • From WWII Radar</p>
+            <p class="card-desc">
+              Why store bits in mercury? Sound crawls 140,000× slower than electricity. Inject binary pulses into quartz
+              crystals and watch sound waves loop endlessly through liquid mercury!
+            </p>
+            <a class="launch-btn cyan-btn" href="./mercury-delay-line/index.html">Launch Mercury RAM 3D →</a>
+          </article>
+
+          <article class="exhibit-card featured-cyan">
+            <div class="card-top">
+              <span class="era-badge cyan-badge">1918–1945 • ENIAC MEMORY</span>
+              <span class="phys-tag">Bistable Latch</span>
+            </div>
+            <h3>Flip-Flop &amp; Ring Counter 3D</h3>
+            <p class="inventor">Eccles &amp; Jordan • Inside ENIAC &amp; BINAC</p>
+            <p class="card-desc">
+              Two Triode Vacuum Tubes cross-coupled in an X-shape lock into 1 or 0 indefinitely—and chaining 10 together
+              forms ENIAC’s Base-10 Decade Ring Counter!
+            </p>
+            <a class="launch-btn cyan-btn" href="./flip-flop/index.html">Launch Flip-Flop 3D →</a>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1897–1950s • OSCILLOSCOPE</span>
+              <span class="phys-tag">Electron Beam</span>
+            </div>
+            <h3>CRT Oscilloscope 3D</h3>
+            <p class="inventor">Karl Ferdinand Braun • ENIAC &amp; BINAC Monitor</p>
+            <p class="card-desc">
+              Inside the green pulse monitors on ENIAC &amp; BINAC: an electron gun shoots a beam past voltage
+              deflection plates to paint live binary waveforms on phosphor glass.
+            </p>
+            <a class="launch-btn" href="./crt/index.html">Launch CRT 3D →</a>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1825–1940s • FORCE</span>
+              <span class="phys-tag">Magnetic Domains</span>
+            </div>
+            <h3>Electromagnet &amp; Solenoid 3D</h3>
+            <p class="inventor">Oersted &amp; Sturgeon • Inside Relays &amp; Census</p>
+            <p class="card-desc">
+              Watch electric current align microscopic magnetic domains inside soft iron—pulling a steel plunger to
+              punch cards, tick Census dials, or flip Relays.
+            </p>
+            <a class="launch-btn" href="./electromagnet/index.html">Launch Electromagnet 3D →</a>
+          </article>
+
           <article class="exhibit-card">
             <div class="card-top">
               <span class="era-badge amber">1879–1904 • ANCESTOR</span>

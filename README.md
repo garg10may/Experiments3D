@@ -17,7 +17,11 @@ Only major conceptual/physical paradigm shifts are split into separate 3D exhibi
 5. **1949 — BINAC** (`/binac/`)  
    First U.S. stored-program binary computer with liquid mercury acoustic delay-line RAM, twin lockstep binary CPUs with fault comparator, 4-MHz CRT console, magnetic tape I/O, and **nested links to Relay, Vacuum Tube & Transistor 3D**.
 
-### Foundational Switching Physics & Ancestors (3D Wikipedia Drill-Down)
+### Foundational Switching Physics, Memory & Origins (3D Wikipedia Drill-Down)
+- **Mercury Delay-Line Memory 3D** (`/mercury-delay-line/`) — WWII radar acoustic delay lines adapted for BINAC RAM: quartz transducers, liquid mercury wave propagation, and regeneration feedback amplifier.
+- **Flip-Flop & Decade Ring Counter 3D** (`/flip-flop/`) — Eccles–Jordan cross-coupled triodes storing 1 bit (`SET`/`RESET`/`TOGGLE`) plus ENIAC’s 10-stage Base-10 Decade Ring Counter.
+- **CRT Oscilloscope 3D** (`/crt/`) — Electron gun, X/Y deflection plates, and glowing phosphor screen behind ENIAC & BINAC’s waveform monitors.
+- **Electromagnet & Solenoid 3D** (`/electromagnet/`) — Aligning magnetic domains in soft iron to create linear force for Census dials, card punches, and Relays.
 - **Incandescent Light Bulb & Edison Effect 3D** (`/light-bulb/`) — 2,500°C filament inside an airless bulb; inserting a metal plate demonstrates the 1883 Edison Effect / 1904 Diode that directly birthed the Triode Vacuum Tube.
 - **Electromechanical Relay 3D** (`/relay/`) — Copper electromagnet coil pulling an iron armature across NO/NC contacts (why mechanical mass capped speed at ~50 Hz).
 - **Triode Vacuum Tube 3D** (`/vacuum-tube/`) — 800°C heated cathode boiling electrons into a vacuum bulb, gated at 4 MHz by a wire Control Grid.

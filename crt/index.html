@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cathode-Ray Tube (CRT) 3D (1897–1950s)</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn">← Home</a>
+          <a href="../binac/index.html" class="home-btn">← BINAC</a>
+          <div class="brand-badge">1897</div>
+          <div>
+            <h1>Cathode-Ray Tube (CRT) Oscilloscope 3D</h1>
+            <p class="subtitle">How ENIAC &amp; BINAC drew live pulses with a bent electron beam</p>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <button id="btn-reset-cam" class="pill-btn">Reset View</button>
+        </div>
+      </header>
+
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">CRT ANATOMY</span>
+          <button id="btn-toggle-inspector" class="icon-btn">−</button>
+        </div>
+        <div class="component-pills" id="component-pills"></div>
+        <div class="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">BEAM STEERING</span>
+            <h2 id="comp-title">Deflection Plates</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+          <div class="info-block physics-block">
+            <h3>Beam Physics</h3>
+            <p id="comp-physics"></p>
+          </div>
+          <ul class="detail-list" id="comp-details"></ul>
+
+          <div class="nested-links">
+            <span class="section-label">EVOLUTION &amp; RELATED (3D)</span>
+            <a class="nested-link-btn" href="../light-bulb/index.html">
+              <span>💡 Light Bulb Cathode (Thermionic Origin)</span>
+              <small>1879 →</small>
+            </a>
+            <a class="nested-link-btn cyan" href="../eniac/index.html">
+              <span>🖥️ ENIAC Cycling Unit (100 kHz CRT)</span>
+              <small>1945 →</small>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <footer class="bottom-dock glass">
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">INPUT WAVEFORM TO Y-PLATES</span>
+            <span class="mono-readout" id="crt-mode-label">BINAC 4 MHz (10110010)</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-binac" class="accent-btn">BINAC 4 MHz (10110010)</button>
+            <button id="btn-eniac" class="pill-btn">ENIAC 100 kHz Clock</button>
+            <button id="btn-manual" class="pill-btn">Manual Beam</button>
+          </div>
+        </div>
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">VERTICAL Y-PLATE VOLTAGE</span>
+            <span class="mono-readout" id="y-label">AUTO WAVE</span>
+          </div>
+          <input id="y-slider" type="range" min="-1" max="1" step="0.1" value="0.5" style="accent-color:#34d399;" />
+          <p class="phase-desc" id="crt-explain">
+            Voltage on the Y-plates bends the weightless electron beam to paint binary 1s and 0s on phosphor!
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

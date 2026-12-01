@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electromagnet &amp; Solenoid 3D (1825)</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn">← Home</a>
+          <a href="../relay/index.html" class="home-btn">Relay 3D →</a>
+          <div class="brand-badge">1825</div>
+          <div>
+            <h1>Electromagnet &amp; Solenoid 3D</h1>
+            <p class="subtitle">How electric current turns into mechanical pulling force</p>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <button id="btn-reset-cam" class="pill-btn">Reset View</button>
+        </div>
+      </header>
+
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">SOLENOID ANATOMY</span>
+          <button id="btn-toggle-inspector" class="icon-btn">−</button>
+        </div>
+        <div class="component-pills" id="component-pills"></div>
+        <div class="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">MAGNET COIL</span>
+            <h2 id="comp-title">Helical Copper Coil</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+          <div class="info-block physics-block">
+            <h3>Physics</h3>
+            <p id="comp-physics"></p>
+          </div>
+          <ul class="detail-list" id="comp-details"></ul>
+
+          <div class="nested-links">
+            <span class="section-label">BUILT ON TOP OF THIS (3D)</span>
+            <a class="nested-link-btn" href="../relay/index.html">
+              <span>⚡ Electromechanical Relay</span>
+              <small>Switch contacts →</small>
+            </a>
+            <a class="nested-link-btn" href="../census/index.html">
+              <span>📊 1890 Census Dials &amp; Sorter</span>
+              <small>Counter pawls →</small>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <footer class="bottom-dock glass">
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">COIL CURRENT &amp; POLARITY</span>
+            <span class="mono-readout" id="mag-state-label">CURRENT: +1 (NORTH RIGHT)</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-off" class="pill-btn">0 (Off)</button>
+            <button id="btn-fwd" class="accent-btn">+1 (Pull Forward)</button>
+            <button id="btn-rev" class="pill-btn">-1 (Reverse Poles)</button>
+          </div>
+        </div>
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">MAGNETIC DOMAINS &amp; PLUNGER</span>
+            <span class="mono-readout" id="plunger-label">PLUNGER: PULLED IN</span>
+          </div>
+          <p class="phase-desc" id="mag-explain">
+            Current aligns iron domains along the coil axis—sucking the iron plunger straight inward!
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
