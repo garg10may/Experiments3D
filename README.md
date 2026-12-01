@@ -17,7 +17,8 @@ Only major conceptual/physical paradigm shifts are split into separate 3D exhibi
 5. **1949 — BINAC** (`/binac/`)  
    First U.S. stored-program binary computer with liquid mercury acoustic delay-line RAM, twin lockstep binary CPUs with fault comparator, 4-MHz CRT console, magnetic tape I/O, and **nested links to Relay, Vacuum Tube & Transistor 3D**.
 
-### Foundational Switching Physics (Nested under ENIAC / BINAC)
+### Foundational Switching Physics & Ancestors (3D Wikipedia Drill-Down)
+- **Incandescent Light Bulb & Edison Effect 3D** (`/light-bulb/`) — 2,500°C filament inside an airless bulb; inserting a metal plate demonstrates the 1883 Edison Effect / 1904 Diode that directly birthed the Triode Vacuum Tube.
 - **Electromechanical Relay 3D** (`/relay/`) — Copper electromagnet coil pulling an iron armature across NO/NC contacts (why mechanical mass capped speed at ~50 Hz).
 - **Triode Vacuum Tube 3D** (`/vacuum-tube/`) — 800°C heated cathode boiling electrons into a vacuum bulb, gated at 4 MHz by a wire Control Grid.
 - **MOSFET Transistor 3D** (`/transistor/`) — Post-BINAC solid-state leap: electric field on an insulated Gate opens an electron channel inside doped silicon.

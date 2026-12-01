@@ -46,9 +46,16 @@ const NODE_DETAILS = {
   vacuumTube: {
     badge: '1906 FOUNDATIONAL SWITCH • INSIDE ENIAC & BINAC',
     title: 'Triode Vacuum Tube → Zero Moving Parts, 4,000,000 Hz Switching',
-    desc: 'An 800°C cathode boils electrons into an airless glass bulb; voltage on a wire Control Grid gates electron flow to the Plate in microseconds. Powering ENIAC and BINAC, tubes were fast—but hot, bulky, and burned out frequently.',
+    desc: 'Built directly on the 1879 Light Bulb & Edison Effect! An 800°C cathode boils electrons into an airless glass bulb; voltage on a wire Control Grid gates electron flow to the Plate in microseconds—powering ENIAC and BINAC.',
     link: './vacuum-tube/index.html',
     cyan: true,
+  },
+  lightBulb: {
+    badge: '1879–1904 DEEP ANCESTOR • EVOLVED INTO VACUUM TUBE',
+    title: 'Incandescent Light Bulb → The "Edison Effect" That Birthed Electronics',
+    desc: 'Inside an airless glass light bulb, Edison discovered in 1883 that electrons boiled off the hot filament and jumped to a sealed metal plate. Fleming turned that into the Diode (1904), and adding a Control Grid created the Triode Vacuum Tube (1906)!',
+    link: './light-bulb/index.html',
+    cyan: false,
   },
   transistor: {
     badge: '1947+ PARADIGM SHIFT • REPLACING VACUUM TUBES',

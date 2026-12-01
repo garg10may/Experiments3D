@@ -16,6 +16,7 @@ export default defineConfig({
         binac: resolve(rootDir, 'binac/index.html'),
         relay: resolve(rootDir, 'relay/index.html'),
         vacuumTube: resolve(rootDir, 'vacuum-tube/index.html'),
+        lightBulb: resolve(rootDir, 'light-bulb/index.html'),
         transistor: resolve(rootDir, 'transistor/index.html'),
       },
     },

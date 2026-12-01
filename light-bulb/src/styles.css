@@ -1,0 +1,9 @@
+@import '../../binac/src/styles.css';
+
+.bottom-dock {
+  grid-template-columns: 1fr 1.15fr 1fr;
+}
+
+.phase-desc {
+  min-height: 0;
+}

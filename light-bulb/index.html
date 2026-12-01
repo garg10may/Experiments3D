@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incandescent Light Bulb &amp; Edison Effect 3D (1879–1904)</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn">← Home</a>
+          <a href="../vacuum-tube/index.html" class="home-btn">← Vacuum Tube</a>
+          <div class="brand-badge">1879</div>
+          <div>
+            <h1>Light Bulb &amp; Edison Effect 3D</h1>
+            <p class="subtitle">How the incandescent lamp evolved into the Vacuum Tube</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="slider-pill">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <button id="btn-reset-cam" class="pill-btn">Reset View</button>
+          <button id="btn-start-tour" class="accent-btn">▶ Guided Tour</button>
+        </div>
+      </header>
+
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">BULB ANATOMY</span>
+          <button id="btn-toggle-inspector" class="icon-btn">−</button>
+        </div>
+        <div class="component-pills" id="component-pills"></div>
+        <div class="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">FILAMENT</span>
+            <h2 id="comp-title">Coiled Filament</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+          <div class="info-block physics-block">
+            <h3>Why It Matters for Computing</h3>
+            <p id="comp-physics"></p>
+          </div>
+          <ul class="detail-list" id="comp-details"></ul>
+
+          <div class="nested-links">
+            <span class="section-label">WHAT EVOLVED FROM THIS? (3D)</span>
+            <a class="nested-link-btn cyan" href="../vacuum-tube/index.html">
+              <span>💡 Add a Control Grid → Triode Vacuum Tube</span>
+              <small>1906 →</small>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 3</span>
+          <button id="btn-tour-close" class="icon-btn">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <footer class="bottom-dock glass">
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">FILAMENT POWER</span>
+            <span class="mono-readout" id="power-label">ON (100%)</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-power" class="accent-btn">💡 Toggle Bulb</button>
+            <input id="heat-slider" type="range" min="0" max="1" step="0.05" value="1" style="flex:1.2;accent-color:#f59e0b;" />
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">1883 EDISON EFFECT EXPERIMENT</span>
+            <span class="mono-readout" id="plate-mode-label">1879 LAMP ONLY</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-edison-plate" class="pill-btn">+ Insert Edison Metal Plate (1883 / Diode)</button>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">VACUUM CURRENT READING</span>
+            <span class="mono-readout" id="current-label">NO PLATE</span>
+          </div>
+          <p class="phase-desc" id="bulb-explain">
+            Hot tungsten filament radiates bright light inside the airless bulb.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

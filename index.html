@@ -11,11 +11,11 @@
 
     <div class="page-wrap">
       <header class="hero">
-        <div class="hero-kicker">INTERACTIVE 3D MUSEUM • 1804 → 1960s</div>
-        <h1>How Holes, Relays, Vacuum Tubes &amp; Silicon Built Computing</h1>
+        <div class="hero-kicker">3D WIKIPEDIA OF COMPUTING • 1804 → 1960s</div>
+        <h1>A Recursive 3D Encyclopedia of How Machines Work</h1>
         <p class="hero-sub">
-          Explore the connected chain of breakthroughs—every time the underlying physics or architecture fundamentally
-          changed, a new 3D machine or component lab unlocks below.
+          Obvious parts stay inline inside each machine. Parts that are whole inventions in themselves—like Relays,
+          Vacuum Tubes, and the Light Bulb that birthed them—break down into their own interactive 3D exhibits.
         </p>
       </header>
 
@@ -35,7 +35,7 @@
 
         <div class="map-scroll">
           <div class="map-canvas" id="map-canvas">
-            <svg class="map-svg" viewBox="0 0 1120 270" preserveAspectRatio="xMidYMid meet">
+            <svg class="map-svg" viewBox="0 0 1120 380" preserveAspectRatio="xMidYMid meet">
               <defs>
                 <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
                   <path d="M0,1 L7,4 L0,7 Z" fill="#f59e0b" />
@@ -48,21 +48,24 @@
                 </marker>
               </defs>
 
-              <!-- Main Machine Spine Arrows -->
+              <!-- Main Machine Spine Arrows (Row 1) -->
               <line x1="168" y1="62" x2="212" y2="62" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
               <line x1="364" y1="62" x2="408" y2="62" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
               <line x1="560" y1="62" x2="604" y2="62" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
               <line x1="756" y1="62" x2="800" y2="62" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)" />
               <line x1="952" y1="62" x2="996" y2="62" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
 
-              <!-- Nested Foundational Switch Links (Underneath ENIAC & BINAC) -->
-              <path d="M 680 96 C 680 142, 484 142, 484 172" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" />
-              <path d="M 876 96 C 876 140, 680 140, 680 172" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
-              <path d="M 876 96 C 876 142, 876 142, 876 172" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
+              <!-- Nested Foundational Switch Links (Row 1 -> Row 2) -->
+              <path d="M 680 96 C 680 135, 484 135, 484 162" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" />
+              <path d="M 876 96 C 876 135, 680 135, 680 162" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M 876 96 C 876 135, 876 135, 876 162" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
 
-              <!-- Switch progression arrows -->
-              <line x1="560" y1="208" x2="604" y2="208" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
-              <line x1="756" y1="208" x2="800" y2="208" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
+              <!-- Switch progression arrows (Row 2) -->
+              <line x1="560" y1="198" x2="604" y2="198" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
+              <line x1="756" y1="198" x2="800" y2="198" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
+
+              <!-- Deeper Ancestor Link (Row 3 Light Bulb -> Row 2 Vacuum Tube) -->
+              <line x1="680" y1="286" x2="680" y2="240" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
             </svg>
 
             <!-- Row 1: Main Machine Nodes -->
@@ -103,22 +106,29 @@
             </button>
 
             <!-- Row 2: Nested Switching Physics Nodes -->
-            <button class="map-node switch-node" data-node="relay" style="left: 410px; top: 174px;">
+            <button class="map-node switch-node" data-node="relay" style="left: 410px; top: 164px;">
               <span class="node-year">1835 SWITCH</span>
               <strong>Relay 3D</strong>
               <small>~50 Hz Coil</small>
             </button>
 
-            <button class="map-node switch-node" data-node="vacuumTube" style="left: 606px; top: 174px;">
+            <button class="map-node switch-node" data-node="vacuumTube" style="left: 606px; top: 164px;">
               <span class="node-year">1906 SWITCH</span>
               <strong>Vacuum Tube 3D</strong>
               <small>4 MHz Valve</small>
             </button>
 
-            <button class="map-node switch-node cyan" data-node="transistor" style="left: 802px; top: 174px;">
+            <button class="map-node switch-node cyan" data-node="transistor" style="left: 802px; top: 164px;">
               <span class="node-year">1947+ SWITCH</span>
               <strong>Transistor 3D</strong>
               <small>Solid Silicon</small>
+            </button>
+
+            <!-- Row 3: Deeper Ancestor Node (Light Bulb -> Vacuum Tube) -->
+            <button class="map-node" data-node="lightBulb" style="left: 590px; top: 288px; width: 180px;">
+              <span class="node-year">1879–1904 ANCESTOR</span>
+              <strong>Light Bulb &amp; Edison Effect</strong>
+              <small>Birthed the Vacuum Tube</small>
             </button>
           </div>
         </div>
@@ -213,14 +223,28 @@
         </div>
       </section>
 
-      <!-- Section 2: Foundational Switching Components -->
+      <!-- Section 2: Foundational Switching Components & Origins -->
       <section class="group-section">
         <div class="group-head">
-          <h2>2. The Three Switching Revolutions (Inside ENIAC, BINAC &amp; Beyond)</h2>
-          <p>Why engineers abandoned moving metal arms for glowing electron bulbs—and then solid silicon crystals.</p>
+          <h2>2. Recursive Breakdown: Switches &amp; Their Origins (4 Exhibits)</h2>
+          <p>Complex sub-components inside ENIAC &amp; BINAC break down further—from the Light Bulb that sparked Vacuum Tubes to solid silicon.</p>
         </div>
 
         <div class="exhibits-grid">
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1879–1904 • ANCESTOR</span>
+              <span class="phys-tag">Edison Effect</span>
+            </div>
+            <h3>Light Bulb &amp; Edison Effect 3D</h3>
+            <p class="inventor">Thomas Edison &amp; J.A. Fleming • Ancestor of Tubes</p>
+            <p class="card-desc">
+              A glowing 2,500°C filament inside an airless bulb didn’t just make light—it boiled electrons across the
+              vacuum to an inserted metal plate, birthing the Diode and Triode Vacuum Tube.
+            </p>
+            <a class="launch-btn" href="./light-bulb/index.html">Launch Light Bulb 3D →</a>
+          </article>
+
           <article class="exhibit-card">
             <div class="card-top">
               <span class="era-badge amber">1835–1940s • ~50 Hz</span>
