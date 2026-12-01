@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Experiments3D — Interactive 3D History of Computing Machines</title>
+    <title>Experiments3D — Connected 3D History of Computing Machines</title>
     <link rel="stylesheet" href="./src/home.css" />
   </head>
   <body>
@@ -11,122 +11,284 @@
 
     <div class="page-wrap">
       <header class="hero">
-        <div class="hero-kicker">INTERACTIVE 3D MUSEUM • 1804 → 1949</div>
-        <h1>How Holes, Electricity &amp; Sound Taught Machines to Think</h1>
+        <div class="hero-kicker">INTERACTIVE 3D MUSEUM • 1804 → 1960s</div>
+        <h1>How Holes, Relays, Vacuum Tubes &amp; Silicon Built Computing</h1>
         <p class="hero-sub">
-          Explore five working 3D machines that trace the evolution from laced pasteboard weaving cards to
-          stored-program binary computers. Click components, toggle X-Ray views, scrub mechanical cycles, and punch your own data.
+          Explore the connected chain of breakthroughs—every time the underlying physics or architecture fundamentally
+          changed, a new 3D machine or component lab unlocks below.
         </p>
-
-        <nav class="lineage-bar" aria-label="Chronological Lineage">
-          <a href="./jacquard/index.html" class="lineage-pill"><span>1804</span> Jacquard Loom</a>
-          <span class="arrow">→</span>
-          <a href="./census/index.html" class="lineage-pill"><span>1890</span> U.S. Census</a>
-          <span class="arrow">→</span>
-          <a href="./punch-card/index.html" class="lineage-pill"><span>80-COL</span> IBM Reader</a>
-          <span class="arrow">→</span>
-          <a href="./eniac/index.html" class="lineage-pill"><span>1945</span> ENIAC</a>
-          <span class="arrow">→</span>
-          <a href="./binac/index.html" class="lineage-pill cyan"><span>1949</span> BINAC</a>
-        </nav>
       </header>
 
-      <main class="exhibits-grid">
-        <!-- 1. Jacquard Loom -->
-        <article class="exhibit-card">
-          <div class="card-top">
-            <span class="era-badge amber">1804 • LYON, FRANCE</span>
-            <span class="phys-tag">Mechanical Sensing</span>
+      <!-- Connected Evolution Map -->
+      <section class="timeline-map-card" aria-label="Connected Computing Evolution Map">
+        <div class="map-header">
+          <div>
+            <span class="map-kicker">CONNECTED EVOLUTION MAP</span>
+            <h2>Click any node to see why it changed—or launch its 3D exhibit</h2>
           </div>
-          <h2>Jacquard Loom</h2>
-          <p class="inventor">Joseph Marie Jacquard</p>
-          <p class="card-desc">
-            The original punched-card program. Laced pasteboard cards press against 16 spring-loaded needles—tilting
-            hooks off the rising Griffe knife to weave intricate silk brocade patterns automatically.
-          </p>
-          <ul class="feat-list">
-            <li>4-sided card prism, needles, hooks, Griffe, shuttle &amp; live 3D woven cloth</li>
-            <li>Interactive 16×16 pattern painter &amp; 5-phase cycle stepper</li>
-          </ul>
-          <a class="launch-btn" href="./jacquard/index.html">Launch 3D Exhibit →</a>
-        </article>
+          <span class="map-legend">
+            <span class="leg-item"><i class="dot amber"></i> Machine / System</span>
+            <span class="leg-item"><i class="dot cyan"></i> Foundational Switch Physics</span>
+            <span class="leg-item"><i class="dot slate"></i> Next Paradigm Shifts</span>
+          </span>
+        </div>
 
-        <!-- 2. 1890 U.S. Census Machine -->
-        <article class="exhibit-card">
-          <div class="card-top">
-            <span class="era-badge amber">1890 • WASHINGTON, D.C.</span>
-            <span class="phys-tag">Pins &amp; Liquid Mercury</span>
-          </div>
-          <h2>1890 U.S. Census Tabulator</h2>
-          <p class="inventor">Herman Hollerith</p>
-          <p class="card-desc">
-            Turned citizen survey cards into electrical pulses. Pulling the lever drops 18 brass pins onto the card:
-            holes let pins dip into liquid mercury cups to tick clock dials and pop open sorting-box lids.
-          </p>
-          <ul class="feat-list">
-            <li>X-Ray pin press, 18 mercury pools, 12 analog dials &amp; 4-bin sorter</li>
-            <li>Editable 18-field citizen card puncher &amp; sorting rules</li>
-          </ul>
-          <a class="launch-btn" href="./census/index.html">Launch 3D Exhibit →</a>
-        </article>
+        <div class="map-scroll">
+          <div class="map-canvas" id="map-canvas">
+            <svg class="map-svg" viewBox="0 0 1120 270" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#f59e0b" />
+                </marker>
+                <marker id="arrow-cyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#22d3ee" />
+                </marker>
+                <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#64748b" />
+                </marker>
+              </defs>
 
-        <!-- 3. IBM 80-Column Punch Card Reader -->
-        <article class="exhibit-card">
-          <div class="card-top">
-            <span class="era-badge amber">1928–1960s • UNIT RECORD</span>
-            <span class="phys-tag">Wire Brushes &amp; Light</span>
-          </div>
-          <h2>IBM 80-Column Punch Card Reader</h2>
-          <p class="inventor">IBM Hollerith Standard (IBM 5081 / 029)</p>
-          <p class="card-desc">
-            Switch side-by-side between classic phosphor-bronze wire brushes touching a brass contact roller and
-            high-speed collimated light beams hitting photodiodes through physical 3D card holes.
-          </p>
-          <ul class="feat-list">
-            <li>Dual-mode Brush vs. Optical reader, timing wheel &amp; 12-wire decoder</li>
-            <li>Type any text to punch &amp; read live, or toggle individual row holes</li>
-          </ul>
-          <a class="launch-btn" href="./punch-card/index.html">Launch 3D Exhibit →</a>
-        </article>
+              <!-- Main Machine Spine Arrows -->
+              <line x1="168" y1="62" x2="212" y2="62" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+              <line x1="364" y1="62" x2="408" y2="62" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+              <line x1="560" y1="62" x2="604" y2="62" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+              <line x1="756" y1="62" x2="800" y2="62" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)" />
+              <line x1="952" y1="62" x2="996" y2="62" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
 
-        <!-- 4. ENIAC -->
-        <article class="exhibit-card">
-          <div class="card-top">
-            <span class="era-badge amber">1945 • PHILADELPHIA, PA</span>
-            <span class="phys-tag">17,468 Vacuum Tubes</span>
-          </div>
-          <h2>ENIAC (1945)</h2>
-          <p class="inventor">J. Presper Eckert &amp; John Mauchly</p>
-          <p class="card-desc">
-            First general-purpose electronic computer. Computed in base-10 using vacuum-tube Decade Ring Counters,
-            programmed via plugboard patch cables &amp; rotary switches, with IBM punch-card I/O.
-          </p>
-          <ul class="feat-list">
-            <li>100 kHz oscilloscope, 4×10 neon ring accumulators &amp; X-Ray tube racks</li>
-            <li>Run Table of Squares, Fibonacci Ping-Pong &amp; 1945 Ballistics</li>
-          </ul>
-          <a class="launch-btn" href="./eniac/index.html">Launch 3D Exhibit →</a>
-        </article>
+              <!-- Nested Foundational Switch Links (Underneath ENIAC & BINAC) -->
+              <path d="M 680 96 C 680 142, 484 142, 484 172" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" />
+              <path d="M 876 96 C 876 140, 680 140, 680 172" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M 876 96 C 876 142, 876 142, 876 172" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" />
 
-        <!-- 5. BINAC -->
-        <article class="exhibit-card featured-cyan">
-          <div class="card-top">
-            <span class="era-badge cyan-badge">1949 • STORED PROGRAM</span>
-            <span class="phys-tag">Acoustic Mercury RAM</span>
+              <!-- Switch progression arrows -->
+              <line x1="560" y1="208" x2="604" y2="208" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
+              <line x1="756" y1="208" x2="800" y2="208" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)" />
+            </svg>
+
+            <!-- Row 1: Main Machine Nodes -->
+            <button class="map-node active" data-node="jacquard" style="left: 16px; top: 26px;">
+              <span class="node-year">1804</span>
+              <strong>Jacquard Loom</strong>
+              <small>Mechanical Holes</small>
+            </button>
+
+            <button class="map-node" data-node="census" style="left: 214px; top: 26px;">
+              <span class="node-year">1890</span>
+              <strong>U.S. Census</strong>
+              <small>Pins + Mercury</small>
+            </button>
+
+            <button class="map-node" data-node="punchCard" style="left: 410px; top: 26px;">
+              <span class="node-year">1928–60s</span>
+              <strong>IBM Reader</strong>
+              <small>Brush &amp; Optical</small>
+            </button>
+
+            <button class="map-node" data-node="eniac" style="left: 606px; top: 26px;">
+              <span class="node-year">1945</span>
+              <strong>ENIAC</strong>
+              <small>Base-10 Tubes</small>
+            </button>
+
+            <button class="map-node cyan" data-node="binac" style="left: 802px; top: 26px;">
+              <span class="node-year">1949</span>
+              <strong>BINAC</strong>
+              <small>Stored Binary</small>
+            </button>
+
+            <button class="map-node future" data-node="roadmap" style="left: 998px; top: 26px; width: 112px;">
+              <span class="node-year">1951–71</span>
+              <strong>Next Leaps</strong>
+              <small>Core • IC • CPU</small>
+            </button>
+
+            <!-- Row 2: Nested Switching Physics Nodes -->
+            <button class="map-node switch-node" data-node="relay" style="left: 410px; top: 174px;">
+              <span class="node-year">1835 SWITCH</span>
+              <strong>Relay 3D</strong>
+              <small>~50 Hz Coil</small>
+            </button>
+
+            <button class="map-node switch-node" data-node="vacuumTube" style="left: 606px; top: 174px;">
+              <span class="node-year">1906 SWITCH</span>
+              <strong>Vacuum Tube 3D</strong>
+              <small>4 MHz Valve</small>
+            </button>
+
+            <button class="map-node switch-node cyan" data-node="transistor" style="left: 802px; top: 174px;">
+              <span class="node-year">1947+ SWITCH</span>
+              <strong>Transistor 3D</strong>
+              <small>Solid Silicon</small>
+            </button>
           </div>
-          <h2>BINAC (1949)</h2>
-          <p class="inventor">Eckert–Mauchly Computer Corp.</p>
-          <p class="card-desc">
-            First U.S. stored-program binary computer. Replaced patch cables with ultrasonic waves in liquid mercury
-            memory, twin lockstep CPUs (~700 tubes each) with fault comparator, and magnetic tape I/O.
-          </p>
-          <ul class="feat-list">
-            <li>Animated sound waves in mercury tubes, 4-MHz CRT &amp; spinning tape reels</li>
-            <li>Inject live CPU B tube faults to test lockstep comparator halts</li>
-          </ul>
-          <a class="launch-btn cyan-btn" href="./binac/index.html">Launch 3D Exhibit →</a>
-        </article>
-      </main>
+        </div>
+
+        <div class="map-inspector" id="map-inspector">
+          <div class="map-insp-text">
+            <span class="map-insp-badge" id="map-insp-badge">1804 • ORIGIN</span>
+            <h3 id="map-insp-title">Jacquard Loom → Why It Started Everything</h3>
+            <p id="map-insp-desc"></p>
+          </div>
+          <a class="launch-btn" id="map-insp-link" href="./jacquard/index.html">Launch 3D Exhibit →</a>
+        </div>
+      </section>
+
+      <!-- Section 1: Historical Computing Machines -->
+      <section class="group-section">
+        <div class="group-head">
+          <h2>1. Complete Computing &amp; Punched-Card Machines (5 Exhibits)</h2>
+          <p>How information moved from pasteboard weaving loops to stored-program binary computers.</p>
+        </div>
+
+        <div class="exhibits-grid">
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1804 • LYON, FRANCE</span>
+              <span class="phys-tag">Mechanical Sensing</span>
+            </div>
+            <h3>Jacquard Loom</h3>
+            <p class="inventor">Joseph Marie Jacquard</p>
+            <p class="card-desc">
+              Laced pasteboard cards press against 16 spring-loaded needles—tilting hooks off the rising Griffe knife to
+              weave intricate 3D silk brocade patterns automatically.
+            </p>
+            <a class="launch-btn" href="./jacquard/index.html">Launch 3D Exhibit →</a>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1890 • WASHINGTON, D.C.</span>
+              <span class="phys-tag">Pins &amp; Liquid Mercury</span>
+            </div>
+            <h3>1890 U.S. Census Tabulator</h3>
+            <p class="inventor">Herman Hollerith</p>
+            <p class="card-desc">
+              Pulling the lever drops 18 brass pins onto a citizen’s card: holes let pins dip into liquid mercury cups to
+              tick clock dials and pop open sorting-box lids.
+            </p>
+            <a class="launch-btn" href="./census/index.html">Launch 3D Exhibit →</a>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1928–1960s • UNIT RECORD</span>
+              <span class="phys-tag">Wire Brushes &amp; Light</span>
+            </div>
+            <h3>IBM 80-Column Punch Card Reader</h3>
+            <p class="inventor">IBM Hollerith Standard (IBM 5081 / 029)</p>
+            <p class="card-desc">
+              Compare classic phosphor-bronze wire brushes touching a brass contact roller against collimated light beams
+              hitting photodiodes through physical 3D holes.
+            </p>
+            <a class="launch-btn" href="./punch-card/index.html">Launch 3D Exhibit →</a>
+          </article>
+
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1945 • PHILADELPHIA, PA</span>
+              <span class="phys-tag">17,468 Vacuum Tubes</span>
+            </div>
+            <h3>ENIAC (1945)</h3>
+            <p class="inventor">J. Presper Eckert &amp; John Mauchly</p>
+            <p class="card-desc">
+              First general-purpose electronic computer. Computed in base-10 using vacuum-tube Decade Ring Counters,
+              wired via plugboard patch cables, with IBM punch-card I/O.
+            </p>
+            <a class="launch-btn" href="./eniac/index.html">Launch 3D Exhibit →</a>
+          </article>
+
+          <article class="exhibit-card featured-cyan">
+            <div class="card-top">
+              <span class="era-badge cyan-badge">1949 • STORED PROGRAM</span>
+              <span class="phys-tag">Acoustic Mercury RAM</span>
+            </div>
+            <h3>BINAC (1949)</h3>
+            <p class="inventor">Eckert–Mauchly Computer Corp. • Includes Nested Switch Links</p>
+            <p class="card-desc">
+              First U.S. stored-program binary computer. Replaced patch cables with ultrasonic waves in liquid mercury,
+              twin lockstep CPUs (~700 tubes each) with fault comparator, and magnetic tape.
+            </p>
+            <a class="launch-btn cyan-btn" href="./binac/index.html">Launch 3D Exhibit →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Foundational Switching Components -->
+      <section class="group-section">
+        <div class="group-head">
+          <h2>2. The Three Switching Revolutions (Inside ENIAC, BINAC &amp; Beyond)</h2>
+          <p>Why engineers abandoned moving metal arms for glowing electron bulbs—and then solid silicon crystals.</p>
+        </div>
+
+        <div class="exhibits-grid">
+          <article class="exhibit-card">
+            <div class="card-top">
+              <span class="era-badge amber">1835–1940s • ~50 Hz</span>
+              <span class="phys-tag">Electromagnetic Mass</span>
+            </div>
+            <h3>Electromechanical Relay 3D</h3>
+            <p class="inventor">Joseph Henry • Used in Mark I &amp; Card I/O</p>
+            <p class="card-desc">
+              Watch a copper electromagnet coil pull a hinged iron armature against its spring to switch NO/NC contacts—and
+              see why physical inertia capped speed at ~50 clicks/sec.
+            </p>
+            <a class="launch-btn" href="./relay/index.html">Launch Relay 3D →</a>
+          </article>
+
+          <article class="exhibit-card featured-cyan">
+            <div class="card-top">
+              <span class="era-badge cyan-badge">1906–1950s • 4 MHz</span>
+              <span class="phys-tag">Thermionic Vacuum Valve</span>
+            </div>
+            <h3>Triode Vacuum Tube 3D</h3>
+            <p class="inventor">Lee de Forest • Powering ENIAC &amp; BINAC</p>
+            <p class="card-desc">
+              A glowing 800°C cathode boils electrons into an airless glass bulb. Adjust the Control Grid (-10V to +5V)
+              to block or pass electrons millions of times per second with zero moving parts.
+            </p>
+            <a class="launch-btn cyan-btn" href="./vacuum-tube/index.html">Launch Vacuum Tube 3D →</a>
+          </article>
+
+          <article class="exhibit-card featured-cyan">
+            <div class="card-top">
+              <span class="era-badge cyan-badge">1947–1960s • SOLID STATE</span>
+              <span class="phys-tag">Silicon Field Effect</span>
+            </div>
+            <h3>MOSFET Transistor 3D</h3>
+            <p class="inventor">Bardeen, Brattain, Shockley, Atalla &amp; Kahng</p>
+            <p class="card-desc">
+              Post-BINAC paradigm shift: no glass, no vacuum, no hot filament. Apply +5V to the insulated Gate to open a
+              cyan electron channel inside doped silicon crystal.
+            </p>
+            <a class="launch-btn cyan-btn" href="./transistor/index.html">Launch Transistor 3D →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Next Significant Paradigm Shifts Roadmap -->
+      <section class="roadmap-card">
+        <div class="group-head">
+          <h2>3. Future Paradigm Shifts (Only Major Conceptual Leaps)</h2>
+          <p>Incremental clock-speed bumps aren’t separate concepts—these post-BINAC breakthroughs changed the fundamental physics or architecture:</p>
+        </div>
+        <div class="roadmap-grid">
+          <div class="road-item">
+            <span class="road-year">1951 • WHIRLWIND / MIT</span>
+            <h4>Magnetic Core Memory</h4>
+            <p>Replaced BINAC’s linear mercury sound waves with 2D grids of tiny ferrite rings—true Random-Access Memory that survived power-off.</p>
+          </div>
+          <div class="road-item">
+            <span class="road-year">1958 • KILBY &amp; NOYCE</span>
+            <h4>Integrated Circuit (Microchip)</h4>
+            <p>Instead of soldering discrete transistors with wires, photolithography etched transistors, resistors &amp; wiring onto one piece of silicon.</p>
+          </div>
+          <div class="road-item">
+            <span class="road-year">1971 • INTEL 4004</span>
+            <h4>Single-Chip Microprocessor</h4>
+            <p>Shrank an entire BINAC/ENIAC-scale room of CPU logic—ALU, registers, control, and clock—onto a single fingernail-sized silicon die.</p>
+          </div>
+        </div>
+      </section>
 
       <footer class="home-footer">
         <span>Built with Three.js &amp; Vite</span>

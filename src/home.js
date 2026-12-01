@@ -1,5 +1,102 @@
 import * as THREE from 'three';
 
+const NODE_DETAILS = {
+  jacquard: {
+    badge: '1804 • THE ORIGIN OF PUNCHED-CARD PROGRAMS',
+    title: 'Jacquard Loom → Physical Holes as Control Instructions',
+    desc: 'Before electronics, Joseph Marie Jacquard encoded silk weaving patterns as holes in laced pasteboard cards. Solid card pushed needles back; holes let hooks lift warp threads. What came next: Herman Hollerith realized holes on cards could represent human census data too!',
+    link: './jacquard/index.html',
+    cyan: false,
+  },
+  census: {
+    badge: '1890 • FROM WEAVING CLOTH TO COUNTING DATA',
+    title: '1890 U.S. Census → Holes + Electricity (Pins & Mercury Cups)',
+    desc: 'Inspired by railroad tickets and Jacquard cards, Herman Hollerith replaced weaving needles with brass pins dipping through paper holes into liquid mercury pools—closing electric circuits to tick analog clock dials and sort cards.',
+    link: './census/index.html',
+    cyan: false,
+  },
+  punchCard: {
+    badge: '1928–1960s • STANDARDIZED 80-COLUMN MEMORY',
+    title: 'IBM 80-Col Reader → Brushes, Photocells & Timing Sync',
+    desc: 'To scale beyond slow stationary pin presses, IBM standardized the 80-column Hollerith card read continuously by spring wire brushes on a brass roller—and later by collimated light beams hitting photodiodes at 1,000+ cards/minute.',
+    link: './punch-card/index.html',
+    cyan: false,
+  },
+  eniac: {
+    badge: '1945 • FROM MECHANICAL GEARS TO VACUUM TUBES',
+    title: 'ENIAC → 17,468 Vacuum Tubes Compute at Electronic Speed',
+    desc: 'Mechanical relays (~50 Hz) were far too slow for artillery tables. ENIAC used 17,468 Triode Vacuum Tubes arranged as base-10 Decade Ring Counters—computing 5,000 additions/sec, though still programmed via patch cables and fed by IBM punch cards.',
+    link: './eniac/index.html',
+    cyan: false,
+  },
+  binac: {
+    badge: '1949 • STORED-PROGRAM BINARY LEAP',
+    title: 'BINAC → Stored Instructions in Mercury Sound Waves + Twin CPUs',
+    desc: 'ENIAC needed days of re-cabling per problem. BINAC stored BOTH instructions and binary (0/1) data as ultrasonic sound waves inside liquid mercury delay lines—shrinking to ~700 vacuum tubes per lockstep CPU and replacing cards with magnetic tape!',
+    link: './binac/index.html',
+    cyan: true,
+  },
+  relay: {
+    badge: '1835 FOUNDATIONAL SWITCH • NESTED UNDER ENIAC / BINAC',
+    title: 'Electromechanical Relay → Why Mechanical Switching Hit a Wall',
+    desc: 'A relay uses a copper electromagnet coil to physically pull an iron lever (~10 ms per click). Relays powered early calculators like Harvard Mark I, but physical mass limited speed to ~50 Hz—forcing the leap to vacuum tubes.',
+    link: './relay/index.html',
+    cyan: false,
+  },
+  vacuumTube: {
+    badge: '1906 FOUNDATIONAL SWITCH • INSIDE ENIAC & BINAC',
+    title: 'Triode Vacuum Tube → Zero Moving Parts, 4,000,000 Hz Switching',
+    desc: 'An 800°C cathode boils electrons into an airless glass bulb; voltage on a wire Control Grid gates electron flow to the Plate in microseconds. Powering ENIAC and BINAC, tubes were fast—but hot, bulky, and burned out frequently.',
+    link: './vacuum-tube/index.html',
+    cyan: true,
+  },
+  transistor: {
+    badge: '1947+ PARADIGM SHIFT • REPLACING VACUUM TUBES',
+    title: 'MOSFET Transistor → Solid Silicon Replaces Hot Glass Bulbs',
+    desc: 'After BINAC, engineers eliminated glass, vacuums, and hot filaments completely. A tiny electric field on an insulated Gate opens a conductive electron channel inside doped silicon—making room-sized tube computers shrink to microchips.',
+    link: './transistor/index.html',
+    cyan: true,
+  },
+  roadmap: {
+    badge: '1951–1971 • NEXT CONCEPTUAL PARADIGM SHIFTS',
+    title: 'Beyond Transistors: Core RAM → Integrated Circuit → Microprocessor',
+    desc: 'We only split out a new exhibit when the fundamental physics or architecture changes: Magnetic Core Memory (1951) replaced moving mercury sound waves with random-access ferrite rings; Integrated Circuits (1958) etched circuits onto one crystal; Microprocessors (1971) put a whole CPU on one chip.',
+    link: null,
+    cyan: false,
+  },
+};
+
+// Interactive Timeline Map logic
+const mapNodes = document.querySelectorAll('.map-node');
+const inspBadge = document.getElementById('map-insp-badge');
+const inspTitle = document.getElementById('map-insp-title');
+const inspDesc = document.getElementById('map-insp-desc');
+const inspLink = document.getElementById('map-insp-link');
+
+function selectMapNode(key) {
+  const data = NODE_DETAILS[key];
+  if (!data) return;
+
+  mapNodes.forEach((n) => n.classList.toggle('active', n.dataset.node === key));
+  inspBadge.textContent = data.badge;
+  inspTitle.textContent = data.title;
+  inspDesc.textContent = data.desc;
+
+  if (data.link) {
+    inspLink.href = data.link;
+    inspLink.classList.remove('hidden');
+    inspLink.classList.toggle('cyan-btn', data.cyan);
+  } else {
+    inspLink.classList.add('hidden');
+  }
+}
+
+mapNodes.forEach((node) => {
+  node.addEventListener('click', () => selectMapNode(node.dataset.node));
+});
+selectMapNode('jacquard');
+
+// Subtle 3D floating background
 const canvas = document.getElementById('bg-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -19,7 +116,6 @@ scene.add(light2);
 
 scene.add(new THREE.AmbientLight('#94a3b8', 0.45));
 
-// Floating wireframe 3D punched cards & binary rings
 const group = new THREE.Group();
 scene.add(group);
 
@@ -28,20 +124,20 @@ const cardMat = new THREE.MeshStandardMaterial({
   roughness: 0.5,
   metalness: 0.4,
   transparent: true,
-  opacity: 0.45,
+  opacity: 0.4,
 });
 const wireMat = new THREE.MeshBasicMaterial({
   color: '#f59e0b',
   wireframe: true,
   transparent: true,
-  opacity: 0.18,
+  opacity: 0.15,
 });
 
 for (let i = 0; i < 7; i++) {
   const card = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.45, 0.03), i % 2 === 0 ? cardMat : wireMat);
   card.position.set((i - 3) * 1.9, Math.sin(i * 1.1) * 1.2, -2 - (i % 3) * 1.4);
   card.rotation.set(0.2 * i, 0.35 * i, 0.1 * i);
-  card.userData = { speed: 0.12 + i * 0.02, offset: i };
+  card.userData = { speed: 0.1 + i * 0.02, offset: i };
   group.add(card);
 }
 

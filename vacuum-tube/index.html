@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triode Vacuum Tube 3D (1906–1950s)</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn">← Home</a>
+          <a href="../binac/index.html" class="home-btn">← Back to BINAC</a>
+          <div class="brand-badge">1906</div>
+          <div>
+            <h1>Triode Vacuum Tube 3D</h1>
+            <p class="subtitle">The electronic electron-valve inside ENIAC &amp; BINAC</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="slider-pill">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <button id="btn-reset-cam" class="pill-btn">Reset View</button>
+          <button id="btn-start-tour" class="accent-btn">▶ Guided Tour</button>
+        </div>
+      </header>
+
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">TUBE ANATOMY</span>
+          <button id="btn-toggle-inspector" class="icon-btn">−</button>
+        </div>
+        <div class="component-pills" id="component-pills"></div>
+        <div class="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">CONTROL GRID</span>
+            <h2 id="comp-title">Wire Control Grid</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+          <div class="info-block physics-block">
+            <h3>Electron Physics</h3>
+            <p id="comp-physics"></p>
+          </div>
+          <ul class="detail-list" id="comp-details"></ul>
+        </div>
+      </aside>
+
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 4</span>
+          <button id="btn-tour-close" class="icon-btn">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <footer class="bottom-dock glass">
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">FILAMENT HEATER (~800°C)</span>
+            <span class="mono-readout" id="heater-label">HEATER: ON</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-heater" class="accent-btn">🔥 Toggle Heater</button>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">CONTROL GRID VOLTAGE (-10V TO +5V)</span>
+            <span class="mono-readout" id="grid-label">GRID: +2V (OPEN)</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-cutoff" class="pill-btn">-10V Cutoff (0)</button>
+            <input id="grid-slider" type="range" min="-10" max="5" step="1" value="2" style="flex:1.4;accent-color:#22d3ee;" />
+            <button id="btn-conduct" class="pill-btn">+4V Conduct (1)</button>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">ANODE PLATE CURRENT</span>
+            <span class="mono-readout" id="plate-label">ON (1)</span>
+          </div>
+          <p class="phase-desc" id="tube-explain">
+            Positive/zero grid lets boiled electrons stream to the Plate!
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOSFET Transistor 3D (1947–1960s)</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn">← Home</a>
+          <div class="brand-badge">1947+</div>
+          <div>
+            <h1>Solid-State Transistor 3D (MOSFET)</h1>
+            <p class="subtitle">The post-BINAC silicon switch with no glass, vacuum, or heat filament</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="slider-pill">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <button id="btn-reset-cam" class="pill-btn">Reset View</button>
+          <button id="btn-start-tour" class="accent-btn">▶ Guided Tour</button>
+        </div>
+      </header>
+
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">SILICON ANATOMY</span>
+          <button id="btn-toggle-inspector" class="icon-btn">−</button>
+        </div>
+        <div class="component-pills" id="component-pills"></div>
+        <div class="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">GATE SWITCH</span>
+            <h2 id="comp-title">Insulated Gate Electrode</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+          <div class="info-block physics-block">
+            <h3>Solid-State Physics</h3>
+            <p id="comp-physics"></p>
+          </div>
+          <ul class="detail-list" id="comp-details"></ul>
+        </div>
+      </aside>
+
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 4</span>
+          <button id="btn-tour-close" class="icon-btn">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <footer class="bottom-dock glass">
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">GATE ELECTRIC FIELD (0V TO +5V)</span>
+            <span class="mono-readout" id="gate-label">GATE: +5V</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-gate-off" class="pill-btn">0V Off (0)</button>
+            <input id="gate-slider" type="range" min="0" max="5" step="0.5" value="5" style="flex:1.4;accent-color:#22d3ee;" />
+            <button id="btn-gate-on" class="accent-btn">+5V On (1)</button>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">SOURCE → DRAIN CHANNEL STATUS</span>
+            <span class="mono-readout" id="channel-label">CHANNEL OPEN (1)</span>
+          </div>
+          <p class="phase-desc" id="trans-explain">
+            Gate electric field attracts electrons under the oxide—bridging Source to Drain!
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electromechanical Relay 3D (1835–1940s)</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn">← Home</a>
+          <a href="../binac/index.html" class="home-btn" id="back-binac-btn">← Back to BINAC</a>
+          <div class="brand-badge">1835</div>
+          <div>
+            <h1>Electromechanical Relay 3D</h1>
+            <p class="subtitle">How a tiny magnetic coil switches a separate circuit</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="slider-pill">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <button id="btn-xray" class="pill-btn">X-Ray Cover</button>
+          <button id="btn-reset-cam" class="pill-btn">Reset View</button>
+          <button id="btn-start-tour" class="accent-btn">▶ Guided Tour</button>
+        </div>
+      </header>
+
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">RELAY ANATOMY</span>
+          <button id="btn-toggle-inspector" class="icon-btn">−</button>
+        </div>
+        <div class="component-pills" id="component-pills"></div>
+        <div class="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">CONTROL INPUT</span>
+            <h2 id="comp-title">Electromagnet Coil</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+          <div class="info-block physics-block">
+            <h3>How It Works</h3>
+            <p id="comp-physics"></p>
+          </div>
+          <ul class="detail-list" id="comp-details"></ul>
+        </div>
+      </aside>
+
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 4</span>
+          <button id="btn-tour-close" class="icon-btn">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <footer class="bottom-dock glass">
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">COIL INPUT CONTROL</span>
+            <span class="mono-readout" id="coil-state-label">INPUT: 0 (OFF)</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-toggle-coil" class="accent-btn">⚡ Energize Coil (1)</button>
+            <button id="btn-auto-pulse" class="pill-btn">Auto Pulse</button>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">CONTACT WIRING (BOOLEAN GATE)</span>
+            <span class="mono-readout" id="logic-label">BUFFER (NO)</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-mode-no" class="pill-btn active">NO (Normally Open → Buffer)</button>
+            <button id="btn-mode-nc" class="pill-btn">NC (Normally Closed → NOT Gate)</button>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">OUTPUT LOAD STATUS</span>
+            <span class="mono-readout" id="output-label">LAMP: OFF (0)</span>
+          </div>
+          <p class="phase-desc" id="relay-explain">
+            Coil is de-energized. Return spring holds armature UP on NC.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
