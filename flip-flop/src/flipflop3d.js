@@ -7,6 +7,7 @@ export class FlipFlop3D {
     this.callbacks = callbacks;
 
     this.mode = 'latch'; // 'latch' | 'ring'
+    this.powerOn = true;
     this.bitState = 1; // 1 => Tube A ON, 0 => Tube B ON
     this.ringDigit = 0; // 0..9 in ring mode
     this.explodeTarget = 0;
@@ -27,6 +28,9 @@ export class FlipFlop3D {
     this.tubeBPlateMat = null;
     this.wireABMat = null;
     this.wireBAMat = null;
+    this.railMat = null;
+    this.resAMat = null;
+    this.resBMat = null;
     this.ringStageMats = [];
     this.ringTubeMats = [];
     this.electronsA = [];
@@ -229,6 +233,69 @@ export class FlipFlop3D {
 
     this._registerComponent(crossGroup, 'crossover');
     this.latchGroup.add(crossGroup);
+
+    // Overhead +150V DC Power Rail + Plate Load Resistors feeding Tube A & Tube B
+    const powerGroup = new THREE.Group();
+    this.railMat = new THREE.MeshStandardMaterial({
+      color: '#ef4444',
+      emissive: new THREE.Color('#ef4444'),
+      emissiveIntensity: 1.2,
+      metalness: 0.7,
+      roughness: 0.3,
+    });
+    const railBar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 3.4, 14), this.railMat);
+    railBar.rotation.z = Math.PI / 2;
+    railBar.position.set(0, 2.95, 0);
+    powerGroup.add(railBar);
+
+    const railCanvas = document.createElement('canvas');
+    railCanvas.width = 512;
+    railCanvas.height = 64;
+    const rctx = railCanvas.getContext('2d');
+    rctx.fillStyle = '#0f172a';
+    rctx.fillRect(0, 0, 512, 64);
+    rctx.strokeStyle = '#ef4444';
+    rctx.lineWidth = 4;
+    rctx.strokeRect(2, 2, 508, 60);
+    rctx.fillStyle = '#fca5a5';
+    rctx.font = 'bold 26px "JetBrains Mono", monospace';
+    rctx.textAlign = 'center';
+    rctx.textBaseline = 'middle';
+    rctx.fillText('+150V CONTINUOUS POWER RAIL', 256, 32);
+    const railTex = new THREE.CanvasTexture(railCanvas);
+    railTex.colorSpace = THREE.SRGBColorSpace;
+    const railLbl = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.3, 0.28),
+      new THREE.MeshBasicMaterial({ map: railTex })
+    );
+    railLbl.position.set(0, 3.18, 0);
+    powerGroup.add(railLbl);
+
+    // Plate load resistors dropping down from +150V rail (y=2.95) to plates/orbs (y=1.81)
+    const makeResistor = (rx) => {
+      const rMat = new THREE.MeshStandardMaterial({
+        color: '#9a3412',
+        emissive: new THREE.Color('#f97316'),
+        emissiveIntensity: 0.4,
+        roughness: 0.4,
+      });
+      const leadTop = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.022, 0.022, 1.14, 8),
+        new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.8 })
+      );
+      leadTop.position.set(rx, 2.38, 0);
+      powerGroup.add(leadTop);
+
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.34, 14), rMat);
+      body.position.set(rx, 2.7, 0);
+      powerGroup.add(body);
+      return rMat;
+    };
+    this.resAMat = makeResistor(-1.25);
+    this.resBMat = makeResistor(1.25);
+
+    this._registerComponent(powerGroup, 'tubes');
+    this.latchGroup.add(powerGroup);
   }
 
   _buildRingModel() {
@@ -305,9 +372,10 @@ export class FlipFlop3D {
     this.ringGroup.visible = mode === 'ring';
   }
 
-  setState(bitState, ringDigit) {
+  setState(bitState, ringDigit, powerOn = true) {
     this.bitState = bitState;
     this.ringDigit = ringDigit;
+    this.powerOn = powerOn;
   }
 
   setExplode(val) {
@@ -350,12 +418,21 @@ export class FlipFlop3D {
       if (t >= 1) this.camTween = null;
     }
 
-    // Latch visualization
-    const aOn = this.bitState === 1;
+    // Latch visualization (volatile: power off wipes all conduction, heaters, and rails!)
+    const pwr = this.powerOn;
+    const aOn = pwr && this.bitState === 1;
+    const bOn = pwr && this.bitState === 0;
+
+    if (this.railMat) this.railMat.emissiveIntensity = pwr ? 1.2 : 0.02;
+    this.tubeACathMat.emissiveIntensity = pwr ? 2.0 : 0.03;
+    this.tubeBCathMat.emissiveIntensity = pwr ? 2.0 : 0.03;
+    if (this.resAMat) this.resAMat.emissiveIntensity = aOn ? 1.3 : pwr ? 0.15 : 0;
+    if (this.resBMat) this.resBMat.emissiveIntensity = bOn ? 1.3 : pwr ? 0.15 : 0;
+
     this.tubeAPlateMat.emissiveIntensity = aOn ? 2.2 : 0;
-    this.tubeBPlateMat.emissiveIntensity = !aOn ? 2.2 : 0;
-    this.wireABMat.emissiveIntensity = aOn ? 1.5 : 0.1;
-    this.wireBAMat.emissiveIntensity = !aOn ? 1.5 : 0.1;
+    this.tubeBPlateMat.emissiveIntensity = bOn ? 2.2 : 0;
+    this.wireABMat.emissiveIntensity = aOn ? 1.5 : pwr ? 0.1 : 0;
+    this.wireBAMat.emissiveIntensity = bOn ? 1.5 : pwr ? 0.1 : 0;
 
     for (const e of this.electronsA) {
       e.mesh.visible = aOn;
@@ -366,8 +443,8 @@ export class FlipFlop3D {
       }
     }
     for (const e of this.electronsB) {
-      e.mesh.visible = !aOn;
-      if (!aOn) {
+      e.mesh.visible = bOn;
+      if (bOn) {
         e.y += dt * e.speed * 1.4;
         if (e.y > 1.75) e.y = 0.85;
         e.mesh.position.y = e.y;
@@ -376,9 +453,9 @@ export class FlipFlop3D {
 
     // Ring Counter visualization
     for (let i = 0; i < 10; i++) {
-      const lit = i === this.ringDigit;
-      this.ringStageMats[i].emissiveIntensity = lit ? 2.5 : 0.06;
-      this.ringTubeMats[i].emissiveIntensity = lit ? 1.6 : 0.05;
+      const lit = pwr && i === this.ringDigit;
+      this.ringStageMats[i].emissiveIntensity = lit ? 2.5 : pwr ? 0.06 : 0;
+      this.ringTubeMats[i].emissiveIntensity = lit ? 1.6 : pwr ? 0.05 : 0;
     }
 
     this.controls.update();

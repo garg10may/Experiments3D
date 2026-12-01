@@ -4,6 +4,7 @@ import { FlipFlop3D } from './flipflop3d.js';
 const container = document.getElementById('canvas-container');
 const btnModeLatch = document.getElementById('btn-mode-latch');
 const btnModeRing = document.getElementById('btn-mode-ring');
+const btnPower = document.getElementById('btn-power');
 const btnResetCam = document.getElementById('btn-reset-cam');
 const btnStartTour = document.getElementById('btn-start-tour');
 
@@ -39,6 +40,7 @@ const carryLabel = document.getElementById('carry-label');
 const ffExplain = document.getElementById('ff-explain');
 
 let mode = 'latch';
+let powerOn = true;
 let bitState = 1;
 let ringDigit = 0;
 let autoRing = false;
@@ -80,21 +82,31 @@ function setMode(nextMode) {
 }
 
 function updateUI(carryFired = false) {
-  ff.setState(bitState, ringDigit);
+  ff.setState(bitState, ringDigit, powerOn);
   btnRingAuto.classList.toggle('active', autoRing);
+  btnPower.classList.toggle('active', powerOn);
+  btnPower.textContent = powerOn ? '⚡ +150V Power: ON' : '🔌 Power: OFF (0V)';
+
+  if (!powerOn) {
+    ffStateLabel.textContent = 'POWER OFF — BIT LOST!';
+    carryLabel.textContent = 'TUBE A = OFF · TUBE B = OFF';
+    ffExplain.textContent =
+      'Volatile RAM! Cutting the +150V supply & heaters shuts off both tubes—wiping the stored bit completely.';
+    return;
+  }
 
   if (mode === 'latch') {
     ffStateLabel.textContent = `STORED BIT: ${bitState}`;
     carryLabel.textContent = bitState === 1 ? 'TUBE A = ON · TUBE B = OFF' : 'TUBE A = OFF · TUBE B = ON';
     ffExplain.textContent =
       bitState === 1
-        ? 'Tube A conducts and forces Tube B’s Grid negative—latching Bit 1 indefinitely!'
-        : 'Tube B conducts and forces Tube A’s Grid negative—latching Bit 0 indefinitely!';
+        ? '+150V keeps Tube A conducting and holds Tube B off—latching Bit 1 even after the SET input pulse ends!'
+        : '+150V keeps Tube B conducting and holds Tube A off—latching Bit 0 even after the RESET input pulse ends!';
   } else {
     ffStateLabel.textContent = `RING DIGIT: ${ringDigit}`;
     carryLabel.textContent = carryFired ? 'CARRY PULSE → TENS RING!' : `FLIP-FLOP #${ringDigit} IS ON`;
     ffExplain.textContent =
-      'Only one of the 10 Flip-Flops is ON. Each input pulse steps the active stage around the circle!';
+      'Only one of the 10 powered Flip-Flops is ON. Each input pulse steps the active stage around the circle!';
   }
 }
 
@@ -127,6 +139,7 @@ function showTourStep(idx) {
   btnTourPrev.disabled = idx === 0;
   btnTourNext.textContent = idx === FLIPFLOP_TOUR_STEPS.length - 1 ? 'Finish ✓' : 'Next Step →';
 
+  powerOn = true;
   autoRing = s.mode === 'ring';
   bitState = s.stateBit;
   setMode(s.mode);
@@ -141,29 +154,47 @@ btnModeLatch.addEventListener('click', () => {
 });
 btnModeRing.addEventListener('click', () => setMode('ring'));
 
+btnPower.addEventListener('click', () => {
+  powerOn = !powerOn;
+  if (!powerOn) {
+    autoRing = false;
+  } else {
+    // Turning power back on loses previous state (volatile reset to 0)
+    bitState = 0;
+    ringDigit = 0;
+  }
+  updateUI();
+});
+
 btnSet.addEventListener('click', () => {
+  if (!powerOn) return;
   bitState = 1;
   updateUI();
 });
 btnReset.addEventListener('click', () => {
+  if (!powerOn) return;
   bitState = 0;
   updateUI();
 });
 btnToggle.addEventListener('click', () => {
+  if (!powerOn) return;
   bitState = bitState === 1 ? 0 : 1;
   updateUI();
 });
 
 btnRingStep.addEventListener('click', () => {
+  if (!powerOn) return;
   autoRing = false;
   ringDigit = (ringDigit + 1) % 10;
   updateUI(ringDigit === 0);
 });
 btnRingAuto.addEventListener('click', () => {
+  if (!powerOn) return;
   autoRing = !autoRing;
   updateUI();
 });
 btnRingZero.addEventListener('click', () => {
+  if (!powerOn) return;
   autoRing = false;
   ringDigit = 0;
   updateUI(false);

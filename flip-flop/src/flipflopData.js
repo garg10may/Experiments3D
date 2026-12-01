@@ -7,12 +7,12 @@ export const FLIPFLOP_COMPONENTS_INFO = {
     cameraPos: [0.0, 2.5, 5.2],
     cameraTarget: [0.0, 1.35, 0.0],
     summary:
-      'Two Triode Vacuum Tubes wired symmetrically face-to-face: the output Plate of Tube A feeds the Control Grid of Tube B, and Tube B’s Plate feeds Tube A’s Grid.',
+      'Two Triode Vacuum Tubes wired symmetrically face-to-face and fed continuously by a +150V DC power rail through two Plate Load Resistors.',
     physics:
-      'Because a conducting tube pulls its own Plate voltage LOW, turning Tube A ON forces Tube B’s Grid negative—turning Tube B OFF! That locks both tubes into a stable tug-of-war: either (A=ON, B=OFF) = Bit 1, or (A=OFF, B=ON) = Bit 0.',
+      'When powered, a conducting tube pulls current through its top resistor—dropping its own Plate voltage LOW! That LOW voltage feeds Tube B’s Grid and forces Tube B OFF. So Tube B’s resistor pulls Tube B’s Plate HIGH, holding Tube A ON even after the SET input pulse ends!',
     details: [
-      'Even after a trigger pulse disappears, the feedback loop holds the bit indefinitely—electronic memory!',
-      'Not sure how a single Triode Tube works? Click "Triode Vacuum Tube 3D" in the Breakdown panel below!',
+      'A Flip-Flop IS volatile: cutting the +150V supply wipes the stored bit! Only the SET/RESET input pulse can stop.',
+      'Click "⚡ +150V Power: ON" in the top bar to cut power and watch the stored bit vanish!',
     ],
   },
   crossover: {
