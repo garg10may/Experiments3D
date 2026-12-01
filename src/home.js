@@ -36,6 +36,13 @@ const NODE_DETAILS = {
     link: './binac/index.html',
     cyan: true,
   },
+  univac: {
+    badge: '1951 • FIRST COMMERCIAL ALPHANUMERIC COMPUTER',
+    title: 'UNIVAC I → UNISERVO Metal Tape, 6-Bit Text & 1952 CBS Election',
+    desc: 'Scaling BINAC into a commercial mainframe (46 sold), UNIVAC I natively processed letters & symbols (not just math), replaced 18,000 punch cards per reel with UNISERVO bronze tape in vacuum columns, and famously predicted Eisenhower’s 1952 landslide on live TV!',
+    link: './univac/index.html',
+    cyan: true,
+  },
   relay: {
     badge: '1835 FOUNDATIONAL SWITCH • NESTED UNDER ENIAC / BINAC',
     title: 'Electromechanical Relay → Why Mechanical Switching Hit a Wall',

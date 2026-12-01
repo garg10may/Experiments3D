@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNIVAC I 3D (1951) — First Commercial Computer</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-layout">
+      <header class="topbar glass">
+        <div class="brand">
+          <a href="../index.html" class="home-btn">← Home</a>
+          <a href="../binac/index.html" class="home-btn">← BINAC</a>
+          <div class="brand-badge">1951</div>
+          <div>
+            <h1>UNIVAC I 3D — Universal Automatic Computer</h1>
+            <p class="subtitle">Click any 3D unit • Drag to orbit • Scroll to zoom</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="select-pill">
+            <span>UNISERVO Tape</span>
+            <select id="program-select">
+              <option value="election1952">1952 CBS Election Prediction</option>
+              <option value="census1950">1950 U.S. Census Bureau</option>
+              <option value="payroll">1954 Commercial Payroll</option>
+            </select>
+          </label>
+          <label class="slider-pill">
+            <span>Explode</span>
+            <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <button id="btn-xray" class="pill-btn">X-Ray Doors</button>
+          <button id="btn-reset-cam" class="pill-btn">Reset View</button>
+          <button id="btn-start-tour" class="accent-btn">▶ Guided Tour</button>
+        </div>
+      </header>
+
+      <aside class="inspector glass" id="inspector-panel">
+        <div class="panel-header">
+          <span class="section-label">UNIVAC I ARCHITECTURE</span>
+          <button id="btn-toggle-inspector" class="icon-btn">−</button>
+        </div>
+        <div class="component-pills" id="component-pills"></div>
+        <div class="inspector-body">
+          <div class="comp-meta">
+            <span class="comp-badge" id="comp-badge">CENTRAL CPU</span>
+            <h2 id="comp-title">UNIVAC I Central Computer</h2>
+            <p class="comp-subtitle" id="comp-subtitle"></p>
+          </div>
+          <div class="info-block">
+            <h3>What It Does</h3>
+            <p id="comp-summary"></p>
+          </div>
+          <div class="info-block physics-block">
+            <h3>Why It Changed Everything</h3>
+            <p id="comp-physics"></p>
+          </div>
+          <ul class="detail-list" id="comp-details"></ul>
+
+          <div class="nested-links">
+            <span class="section-label">COMPONENT BREAKDOWN (3D WIKIPEDIA)</span>
+            <a class="nested-link-btn cyan" href="../mercury-delay-line/index.html">
+              <span>🔊 Mercury Delay-Line RAM</span>
+              <small>1,000 words →</small>
+            </a>
+            <a class="nested-link-btn cyan" href="../vacuum-tube/index.html">
+              <span>💡 Triode Vacuum Tube</span>
+              <small>5,400 tubes →</small>
+            </a>
+            <a class="nested-link-btn" href="../electromagnet/index.html">
+              <span>🧲 Electromagnet (UNISERVO Head)</span>
+              <small>Metal tape →</small>
+            </a>
+            <a class="nested-link-btn cyan" href="../transistor/index.html">
+              <span>💎 Post-UNIVAC: Transistor</span>
+              <small>Solid silicon →</small>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <section class="tour-card glass hidden" id="tour-card">
+        <div class="tour-header">
+          <span class="tour-step-pill" id="tour-step-pill">STEP 1 / 4</span>
+          <button id="btn-tour-close" class="icon-btn">✕</button>
+        </div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-caption"></p>
+        <div class="tour-actions">
+          <button id="btn-tour-prev" class="pill-btn">← Previous</button>
+          <button id="btn-tour-next" class="accent-btn">Next Step →</button>
+        </div>
+      </section>
+
+      <footer class="bottom-dock glass">
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">UNIVAC EXECUTION</span>
+            <span class="mono-readout" id="step-readout">REC 1 / 4</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="btn-play" class="accent-btn">❚❚ Pause</button>
+            <button id="btn-next-phase" class="pill-btn">Phase ▶</button>
+            <button id="btn-next-rec" class="pill-btn">Record ⏭</button>
+            <button id="btn-reset-prog" class="pill-btn">↺</button>
+          </div>
+          <div class="phase-pills" id="phase-pills"></div>
+          <p class="phase-desc" id="phase-desc"></p>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">6-BIT ALPHANUMERIC REGISTERS</span>
+            <span class="mono-readout" id="prog-badge">1952 ELECTION</span>
+          </div>
+          <div class="cpu-pair">
+            <div class="cpu-box">
+              <span>REG rA (ALPHA)</span>
+              <strong id="reg-a-val">PRECINCT 005%</strong>
+            </div>
+            <div class="cpu-box">
+              <span>REG rX (RESULT)</span>
+              <strong id="reg-x-val">IKE 52% STV 48%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-row">
+            <span class="section-label">SUPERVISORY TYPEWRITER LOG</span>
+            <span class="mono-readout">NO PUNCH CARDS</span>
+          </div>
+          <div class="punch-log" id="typewriter-log">Loading UNISERVO tape…</div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

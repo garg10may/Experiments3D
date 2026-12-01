@@ -14,6 +14,7 @@ export default defineConfig({
         punchCard: resolve(rootDir, 'punch-card/index.html'),
         eniac: resolve(rootDir, 'eniac/index.html'),
         binac: resolve(rootDir, 'binac/index.html'),
+        univac: resolve(rootDir, 'univac/index.html'),
         relay: resolve(rootDir, 'relay/index.html'),
         vacuumTube: resolve(rootDir, 'vacuum-tube/index.html'),
         lightBulb: resolve(rootDir, 'light-bulb/index.html'),

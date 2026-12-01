@@ -15,7 +15,9 @@ Only major conceptual/physical paradigm shifts are split into separate 3D exhibi
 4. **1945 — ENIAC** (`/eniac/`)  
    100 kHz Cycling Unit oscilloscope, base-10 vacuum-tube decade ring-counter accumulators, portable Function Table switches, plugboard patch cables, and IBM punch-card I/O.
 5. **1949 — BINAC** (`/binac/`)  
-   First U.S. stored-program binary computer with liquid mercury acoustic delay-line RAM, twin lockstep binary CPUs with fault comparator, 4-MHz CRT console, magnetic tape I/O, and **nested links to Relay, Vacuum Tube & Transistor 3D**.
+   First U.S. stored-program binary computer with liquid mercury acoustic delay-line RAM, twin lockstep binary CPUs with fault comparator, 4-MHz CRT console, magnetic tape I/O, and nested links to foundational 3D labs.
+6. **1951 — UNIVAC I** (`/univac/`)  
+   First commercial alphanumeric computer: 5,400 vacuum tubes, 1,000-word mercury delay-line tank, UNISERVO metallic tape drives with vacuum buffer columns, and Supervisory Electric Typewriter running the 1952 CBS Election, 1950 Census, and GE Payroll.
 
 ### Foundational Switching Physics, Memory & Origins (3D Wikipedia Drill-Down)
 - **Mercury Delay-Line Memory 3D** (`/mercury-delay-line/`) — WWII radar acoustic delay lines adapted for BINAC RAM: quartz transducers, liquid mercury wave propagation, and regeneration feedback amplifier.

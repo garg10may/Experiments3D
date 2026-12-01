@@ -1,0 +1,19 @@
+@import '../../binac/src/styles.css';
+
+.bottom-dock {
+  grid-template-columns: 270px 1.2fr 1.1fr;
+}
+
+.punch-log {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  background: #070b11;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 7px;
+  padding: 7px 9px;
+  color: #34d399;
+  height: 76px;
+  overflow-y: auto;
+  user-select: text;
+}
