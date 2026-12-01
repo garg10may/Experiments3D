@@ -7,3 +7,16 @@
 .phase-desc {
   min-height: 0;
 }
+
+.inspector.collapsed .origin-block {
+  display: none;
+}
+
+.origin-block {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(66, 38, 12, 0.42);
+}
+
+.origin-block h3 {
+  color: #fbbf24;
+}

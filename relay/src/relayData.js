@@ -69,14 +69,14 @@ export const RELAY_COMPONENTS_INFO = {
 export const RELAY_TOUR_STEPS = [
   {
     id: 'what_is_relay',
-    title: '1. What Is a Relay?',
+    title: '1. Why Is It Called a "Relay"?',
     componentId: 'coil',
     energized: false,
     mode: 'NO',
     explode: 0,
     xray: false,
     caption:
-      'A relay is an electrically controlled mechanical switch! A small input current uses magnetism to physically flip a second, completely separate output switch.',
+      'Just like a relay race passing a baton, an 1835 telegraph relay took a weak signal arriving over miles of wire and used magnetism to flip on a fresh battery—relaying a strong new signal onward! That same electrically controlled switch later built early computers.',
     cameraPos: [0.4, 3.1, 5.6],
     cameraTarget: [0.3, 1.0, 0.0],
   },
