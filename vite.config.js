@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(rootDir, 'index.html'),
+        mechanicalCalculator: resolve(rootDir, 'mechanical-calculator/index.html'),
         jacquard: resolve(rootDir, 'jacquard/index.html'),
         census: resolve(rootDir, 'census/index.html'),
         punchCard: resolve(rootDir, 'punch-card/index.html'),

@@ -6,6 +6,8 @@ Only major conceptual/physical paradigm shifts are split into separate 3D exhibi
 
 ## Connected Timeline & Exhibits
 
+0. **1642–1820 — Mechanical Calculator** (`/mechanical-calculator/`)  
+   Blaise Pascal’s 1642 gravity Carry Pawl (`sautoir`) and Gottfried Leibniz’s 1673 9-tooth Stepped Drum (`Staffelwalze`), with interactive digit pinion, hand crank, and ripple-carry `0999 + 1 → 1000` test.
 1. **1804 — Jacquard Loom** (`/jacquard/`)  
    Laced pasteboard card chain, 4-sided perforated prism, 16 spring-loaded sensing needles, vertical hooks & Griffe knife frame, shuttle, and live 3D woven cloth.
 2. **1890 — U.S. Census Hollerith Tabulator** (`/census/`)  

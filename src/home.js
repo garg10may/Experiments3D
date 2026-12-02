@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 
 const NODE_DETAILS = {
+  calc: {
+    badge: '1642–1673 • MECHANICAL ARITHMETIC',
+    title: 'Mechanical Calculator → Stepped Drums & Automatic Carry Pawls',
+    desc: 'Blaise Pascal (1642) invented the weighted Carry Pawl (`sautoir`) so `9 → 0` automatically nudges the next wheel; Gottfried Leibniz (1673) invented the 9-tooth Stepped Drum so 1 crank turn adds any digit `0–9`. Still missing: automatic programs!',
+    link: './mechanical-calculator/index.html',
+    cyan: false,
+  },
   jacquard: {
     badge: '1804 • THE ORIGIN OF PUNCHED-CARD PROGRAMS',
     title: 'Jacquard Loom → Physical Holes as Control Instructions',
@@ -136,7 +143,7 @@ function selectMapNode(key) {
 mapNodes.forEach((node) => {
   node.addEventListener('click', () => selectMapNode(node.dataset.node));
 });
-selectMapNode('jacquard');
+selectMapNode('calc');
 
 // Subtle 3D floating background
 const canvas = document.getElementById('bg-canvas');
